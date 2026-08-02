@@ -1,0 +1,16 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using Restaurants.Application.Restaurants;
+
+namespace Restaurants.Application.Extentions
+{
+    public static class ServiceCollectionExtensions
+    {
+        public static void AddApplication(this IServiceCollection services )
+        {
+
+            services.AddScoped<IRestaurantService, RestaurantService>();
+
+            services.AddAutoMapper(typeof(ServiceCollectionExtensions).Assembly);
+        }
+    }
+}
