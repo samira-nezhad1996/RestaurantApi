@@ -1,6 +1,6 @@
 ﻿using Restaurants.Domain.Entities;
 
-namespace Restaurants.Application.DTOs
+namespace Restaurants.Application.Restaurants.DTOs
 {
     public class DishDto
     {
