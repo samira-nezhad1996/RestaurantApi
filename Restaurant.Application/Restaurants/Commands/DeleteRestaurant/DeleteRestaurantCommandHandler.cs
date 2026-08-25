@@ -9,7 +9,7 @@ namespace Restaurants.Application.Restaurants.Commands.DeleteRestaurant
     {
         public async Task<bool> Handle(DeleteRestaurantCommand request, CancellationToken cancellationToken)
         {
-            logger.LogInformation($"Deleting Restaurant with id : {request.Id}");
+            logger.LogInformation("Deleting Restaurant with:{RestaurantId}", request.Id);
 
             var restaurant = await restaurantRepository.GetByIdAsync(request.Id);
 
