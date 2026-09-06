@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Restaurants.Infrastructure.Seeders;
 using Restaurants.Domain.Repository;
 using Restaurants.Infrastructure.Repositories;
+using Restaurants.Domain.Repositories;
 
 namespace Restaurants.Infrastructure.Extensions
 {
@@ -20,6 +21,7 @@ namespace Restaurants.Infrastructure.Extensions
 
             services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
+            services.AddScoped<IDishesRepository, DishesRepository>();
 
         }
     }

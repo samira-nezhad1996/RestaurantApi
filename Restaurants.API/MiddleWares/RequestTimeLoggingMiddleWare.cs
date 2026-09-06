@@ -1,6 +1,24 @@
-﻿namespace Restaurants.API.MiddleWares
+﻿
+using System.Diagnostics;
+
+namespace Restaurants.API.MiddleWares
 {
-    public class RequestTimeLoggingMiddleWare
+    public class RequestTimeLoggingMiddleWare(ILogger<RequestTimeLoggingMiddleWare> logger) : IMiddleware
     {
+        public async Task InvokeAsync(HttpContext context, RequestDelegate next)
+        {
+            var stopWatch = Stopwatch.StartNew();
+            await next.Invoke(context);
+            stopWatch.Stop();
+
+            if(stopWatch.ElapsedMilliseconds /1000 > 4 )
+            {
+                logger.LogInformation("Request [{Verb}] at {Path} took {Time} ms",
+                    context.Request.Method,
+                    context.Request.Path,
+                    stopWatch.ElapsedMilliseconds
+                    );
+            }
+        }
     }
 }

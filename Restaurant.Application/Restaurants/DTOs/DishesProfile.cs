@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Restaurants.Application.Restaurants.Commands.CreateDish;
 using Restaurants.Domain.Entities;
 
 namespace Restaurants.Application.Restaurants.DTOs
@@ -7,6 +8,8 @@ namespace Restaurants.Application.Restaurants.DTOs
     {
         public DishesProfile()
         {
+
+            CreateMap<CreateDishCommand, Dish>();
             CreateMap<Dish, DishDto>();
         }
     }
