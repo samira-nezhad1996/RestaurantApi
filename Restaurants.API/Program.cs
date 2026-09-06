@@ -1,3 +1,4 @@
+using Restaurants.API.MiddleWares;
 using Restaurants.Application.Extentions;
 using Restaurants.Infrastructure.Extensions;
 using Restaurants.Infrastructure.Seeders;
@@ -9,6 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<ErrorHandlingMiddle>();
+builder.Services.AddScoped<RequestTimeLoggingMiddleWare>();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -33,6 +37,11 @@ using (var scope = app.Services.CreateScope())
     }
 }
 // Configure the HTTP request pipeline.
+
+app.UseMiddleware<ErrorHandlingMiddle>();
+app.UseMiddleware<RequestTimeLoggingMiddleWare>();
+
+
 app.UseSerilogRequestLogging();
 
 if(app.Environment.IsDevelopment())

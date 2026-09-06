@@ -22,36 +22,35 @@ public class RestaurantsController(IMediator mediator) : ControllerBase
 
     [HttpGet("{id}")]
     public async Task<ActionResult<RestaurantDto>> GetById([FromRoute] int id)
-    {
-        var restaurant = await mediator.Send(new GetRestaurantByIdQuery(id));
+    {     
+            var restaurant = await mediator.Send(new GetRestaurantByIdQuery(id));
 
-        if (restaurant == null)
-            return NotFound();
-
-        return Ok(restaurant);
+            return Ok(restaurant);
+      
     }
 
 
     [HttpPatch("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> UpdateRestaurant([FromRoute] int id, UpdateRestaurantCommand command)
     {
         command.Id = id;
-        var isUpdated = await mediator.Send(command);
-
-        if (isUpdated)
+       await mediator.Send(command);
             return NoContent();
 
-        return NotFound();
     }
+
+
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteRestaurant([FromRoute] int id)
     {
-        var isDeleted = await mediator.Send(new DeleteRestaurantCommand(id));
+     await mediator.Send(new DeleteRestaurantCommand(id));
 
-        if (isDeleted)
             return NoContent();
 
-        return NotFound();
     }
 
     [HttpPost]
