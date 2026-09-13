@@ -1,8 +1,9 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.Extensions.DependencyInjection;
+using Restaurants.Application.User;
 
-namespace Restaurants.Application.Extentions
+namespace Restaurants.Application.Extensions
 {
     public static class ServiceCollectionExtensions
     {
@@ -14,6 +15,11 @@ namespace Restaurants.Application.Extentions
             services.AddAutoMapper(applicationAssembly);
             services.AddValidatorsFromAssembly(applicationAssembly)
                 .AddFluentValidationAutoValidation();
+
+            services.AddScoped<IUserContext, UserContext>();
+
+
+            services.AddHttpContextAccessor();
         }
     }
 }
