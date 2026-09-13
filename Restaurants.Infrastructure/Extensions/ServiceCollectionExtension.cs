@@ -6,6 +6,7 @@ using Restaurants.Infrastructure.Seeders;
 using Restaurants.Domain.Repository;
 using Restaurants.Infrastructure.Repositories;
 using Restaurants.Domain.Repositories;
+using Restaurants.Domain.Entities;
 
 namespace Restaurants.Infrastructure.Extensions
 {
@@ -18,6 +19,10 @@ namespace Restaurants.Infrastructure.Extensions
             Options.UseSqlServer(connectionString)
             .EnableSensitiveDataLogging()
             );
+
+            services.AddIdentityApiEndpoints<User>()
+                .AddEntityFrameworkStores<RestaurantDbContext>();
+                
 
             services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
