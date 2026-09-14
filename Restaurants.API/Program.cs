@@ -1,6 +1,6 @@
 using Restaurants.API.Extensions;
 using Restaurants.API.MiddleWares;
-using Restaurants.Application.Extentions;
+using Restaurants.Application.Extensions;
 using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure.Extensions;
 using Restaurants.Infrastructure.Seeders;
@@ -45,7 +45,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGroup("api/identity").MapIdentityApi<User>();
+app.MapGroup("api/identity")
+  .WithTags("Identity")  
+    .MapIdentityApi<User>();
 
 app.UseAuthorization();
 
