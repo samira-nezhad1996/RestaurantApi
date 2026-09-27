@@ -7,6 +7,7 @@ using Restaurants.Domain.Repository;
 using Restaurants.Infrastructure.Repositories;
 using Restaurants.Domain.Repositories;
 using Restaurants.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
 namespace Restaurants.Infrastructure.Extensions
 {
@@ -21,6 +22,7 @@ namespace Restaurants.Infrastructure.Extensions
             );
 
             services.AddIdentityApiEndpoints<User>()
+                .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<RestaurantDbContext>();
                 
 
