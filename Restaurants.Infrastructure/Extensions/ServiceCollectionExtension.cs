@@ -1,13 +1,14 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Restaurants.Infrastructure.Persistence;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Restaurants.Infrastructure.Seeders;
-using Restaurants.Domain.Repository;
-using Restaurants.Infrastructure.Repositories;
-using Restaurants.Domain.Repositories;
+using Microsoft.Extensions.DependencyInjection;
 using Restaurants.Domain.Entities;
-using Microsoft.AspNetCore.Identity;
+using Restaurants.Domain.Repositories;
+using Restaurants.Domain.Repository;
+using Restaurants.Infrastructure.Authorization;
+using Restaurants.Infrastructure.Persistence;
+using Restaurants.Infrastructure.Repositories;
+using Restaurants.Infrastructure.Seeders;
 
 namespace Restaurants.Infrastructure.Extensions
 {
@@ -23,12 +24,17 @@ namespace Restaurants.Infrastructure.Extensions
 
             services.AddIdentityApiEndpoints<User>()
                 .AddRoles<IdentityRole>()
+                .AddClaimsPrincipalFactory<RestaurantsUserClaimsPrincipleFactory>()
                 .AddEntityFrameworkStores<RestaurantDbContext>();
-                
+
 
             services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
             services.AddScoped<IDishesRepository, DishesRepository>();
+
+            services.AddAuthorizationBuilder()
+                .AddPolicy(PolicyNames.HasNationality, builder => builder.RequireClaim(AppClaimType.Nationality ,"German" ,"Polish"));
+
 
         }
     }
