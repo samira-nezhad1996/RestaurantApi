@@ -22,6 +22,11 @@ namespace Restaurants.Infrastructure.Persistence
                 .HasMany(r => r.Dishes)
                 .WithOne()
                 .HasForeignKey(r => r.RestaurantId);
+
+            //modelBuilder.Entity<User>()
+            //    .HasMany(o => o.OwnRestaurants)
+            //    .WithOne(r => r.Owner)
+            //    .HasForeignKey (r=>r.OwnerId);
         }
     }
 }

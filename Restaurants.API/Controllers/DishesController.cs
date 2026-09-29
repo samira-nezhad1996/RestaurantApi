@@ -5,10 +5,13 @@ using Restaurants.Application.Restaurants.DTOs;
 using Restaurants.Application.Restaurants.Queries.GetAllForRestaurant;
 using Restaurants.Application.Restaurants.Queries.GetDishByIdForRestaurant;
 using Restaurants.Application.Restaurants.Commands.DeleteDish;
+using Microsoft.AspNetCore.Authorization;
+using Restaurants.Infrastructure.Authorization;
 namespace Restaurants.API.Controllers
 {
     [Route("api/restaurant/{restaurantId}/dishes")]
     [ApiController]
+    [Authorize]
     public class DishesController(IMediator mediator) : ControllerBase
     {
         [HttpPost]
@@ -21,6 +24,7 @@ namespace Restaurants.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = PolicyNames.AtLeast20)]
         public async Task<ActionResult<IEnumerable<DishDto>>> GetAllForRestaurant([FromRoute] int restaurantId)
         {
             var dishes = await mediator.Send(new GetDishesForRestaurantQuery(restaurantId));
