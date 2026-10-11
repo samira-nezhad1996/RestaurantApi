@@ -1,10 +1,12 @@
-﻿using Restaurants.Domain.Exceptions;
+﻿using AutoMapper;
 using MediatR;
 using Microsoft.Extensions.Logging;
+using Restaurants.Domain.Constants;
 using Restaurants.Domain.Entities;
-using Restaurants.Domain.Repository;
+using Restaurants.Domain.Exceptions;
+using Restaurants.Domain.Interfaces;
 using Restaurants.Domain.Repositories;
-using AutoMapper;
+using Restaurants.Domain.Repository;
 
 namespace Restaurants.Application.Restaurants.Commands.CreateDish
 {
@@ -12,13 +14,16 @@ namespace Restaurants.Application.Restaurants.Commands.CreateDish
         ILogger<CreateDishCommandHandler> logger,
         IRestaurantRepository restaurantRepository ,
         IDishesRepository dishesRepository ,
-        IMapper mapper) : IRequestHandler<CreateDishCommand , int>
+        IMapper mapper , IRestaurantAuthorizationService restaurantAuthorizationService) : IRequestHandler<CreateDishCommand , int>
     {
         public async Task<int> Handle(CreateDishCommand request, CancellationToken cancellationToken)
         {
             logger.LogInformation("Creating new dish : {@DishRequest}", request);
             var restaurant = await restaurantRepository.GetByIdAsync(request.RestaurantId);
             if (restaurant == null) throw new NotFoundException(nameof(Restaurant), request.RestaurantId.ToString());
+
+            if (!restaurantAuthorizationService.Authorize(restaurant, ResourceOperation.Update))
+                throw new ForbidException();
 
             var dish = mapper.Map<Dish>(request);
             return await dishesRepository.Create(dish);

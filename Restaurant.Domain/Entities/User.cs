@@ -7,6 +7,6 @@ namespace Restaurants.Domain.Entities
         public DateOnly? DateOfBirth { get; set; }
         public string? Nationality { get; set; }
 
-        //public List<Restaurant> OwnRestaurants { get; set; } = [];
+        public List<Restaurant> OwnRestaurants { get; set; } = [];
     }
 }

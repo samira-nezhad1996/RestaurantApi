@@ -4,3 +4,9 @@
 GET {{Restaurants.API_HostAddress}}/api/restaurants
 
 ###
+
+@restaurantId=0
+DELETE {{Restaurants.API_HostAddress}}/api/restaurant/{{restaurantId}}/dishes
+Authorization: Bearer {{$bearerToken}}
+
+###

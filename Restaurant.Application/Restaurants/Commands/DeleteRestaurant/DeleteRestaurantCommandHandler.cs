@@ -3,11 +3,13 @@ using Microsoft.Extensions.Logging;
 using Restaurants.Domain.Repository;
 using Restaurants.Domain.Exceptions;
 using Restaurants.Domain.Entities;
+using Restaurants.Domain.Interfaces;
+using Restaurants.Domain.Constants;
 
 namespace Restaurants.Application.Restaurants.Commands.DeleteRestaurant
 {
     public class DeleteRestaurantCommandHandler(ILogger<DeleteRestaurantCommandHandler> logger,
-        IRestaurantRepository restaurantRepository) 
+        IRestaurantRepository restaurantRepository ,IRestaurantAuthorizationService restaurantAuthorizationService) 
         : IRequestHandler<DeleteRestaurantCommand >
     {
         public async Task Handle(DeleteRestaurantCommand request, CancellationToken cancellationToken)
@@ -18,6 +20,9 @@ namespace Restaurants.Application.Restaurants.Commands.DeleteRestaurant
 
             if (restaurant is null)
                 throw new NotFoundException(nameof(Restaurant), request.Id.ToString());
+
+            if (!restaurantAuthorizationService.Authorize(restaurant, ResourceOperation.Delete))
+                throw new ForbidException();
 
             await restaurantRepository.Delete(restaurant);
 

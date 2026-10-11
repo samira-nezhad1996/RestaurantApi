@@ -3,35 +3,36 @@ using Restaurants.Domain.Constants;
 using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure.Persistence;
 
-namespace Restaurants.Infrastructure.Seeders
-{
-    internal class RestaurantSeeder(RestaurantDbContext dbContext) : IRestaurantSeeder
-    {
-        public async Task Seed()
-        {
-            if (await dbContext.Database.CanConnectAsync())
-            {
-                if (!dbContext.Restaurants.Any())
-                {
-                    var restaurants = GetRestaurants();
-                    dbContext.Restaurants.AddRange(restaurants);
-                    await dbContext.SaveChangesAsync();
-                }
+namespace Restaurants.Infrastructure.Seeders;
 
-                if (!dbContext.Roles.Any())
-                {
-                    var roles = GetRoles();
-                    dbContext.Roles.AddRange(roles);
-                    await dbContext.SaveChangesAsync();
-                }
+internal class RestaurantSeeder(RestaurantDbContext dbContext) : IRestaurantSeeder
+{
+    public async Task Seed()
+
+    {
+        if (await dbContext.Database.CanConnectAsync())
+        {
+            if (!dbContext.Restaurants.Any())
+            {
+                var restaurants = GetRestaurants();
+                dbContext.Restaurants.AddRange(restaurants);
+                await dbContext.SaveChangesAsync();
+            }
+
+            if (!dbContext.Roles.Any())
+            {
+                var roles = GetRoles();
+                dbContext.Roles.AddRange(roles);
+                await dbContext.SaveChangesAsync();
             }
         }
+    }
 
-        private IEnumerable<IdentityRole> GetRoles()
-        {
-            List<IdentityRole> roles =
-                [
-                new (UserRoles.User)
+    private IEnumerable<IdentityRole> GetRoles()
+    {
+        List<IdentityRole> roles =
+            [
+            new (UserRoles.User)
                 {
                    NormalizedName = UserRoles.User.ToUpper()
                 },
@@ -44,14 +45,16 @@ namespace Restaurants.Infrastructure.Seeders
                    NormalizedName = UserRoles.Admin.ToUpper()
                 },
                 ];
-            return roles;
-        }
+        return roles;
+    }
 
 
-        private IEnumerable<Restaurant> GetRestaurants()
-        {
-            List<Restaurant> restaurants = [
-                new()
+    private IEnumerable<Restaurant> GetRestaurants()
+    {
+
+
+        List<Restaurant> restaurants = [
+            new()
                {
                    Name = " KFC",
                    Category = "Fast Food",
@@ -87,8 +90,8 @@ namespace Restaurants.Infrastructure.Seeders
                {
                    Name =" McDonald",
                    Category =" Fast Food",
-                   Description = " McDonald's Corporation (McDonald's) , incorporated on Decembeer 21 , 1964  ",
-                   ContactEmail = " contact@mcdonald.com",
+                   Description = " McDonald's Corporation (McDonald's) , incorporated on December 21 , 1964  ",
+                   ContactEmail = " contact@macdonald.com",
                    HasDelivery = true,
                    Address = new Address()
                    {
@@ -97,8 +100,8 @@ namespace Restaurants.Infrastructure.Seeders
                        PostalCode = "W1F 8SR",
                    }
                }
-                ];
-            return restaurants;
-        }
+            ];
+        return restaurants;
+
     }
 }

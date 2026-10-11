@@ -20,7 +20,7 @@ namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant
 
             var restaurant = mapper.Map<Restaurant>(request);
 
-            //restaurant.OwnerId = currentUser.Id;
+            restaurant.OwnerId = currentUser.Id;
             int id = await restaurantRepository.Create(restaurant);
             return id;
         }

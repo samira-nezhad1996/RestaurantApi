@@ -1,4 +1,5 @@
-﻿using Restaurants.Domain.Exceptions;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Restaurants.Domain.Exceptions;
 namespace Restaurants.API.MiddleWares
 {
     public class ErrorHandlingMiddle(ILogger<ErrorHandlingMiddle> logger) : IMiddleware
@@ -17,6 +18,11 @@ namespace Restaurants.API.MiddleWares
 
                 logger.LogWarning(notFound.Message);
 
+            }
+            catch(ForbidException)
+            {
+                context.Response.StatusCode = 403;
+                await context.Response.WriteAsync("Access forbidden");
             }
 
             catch (Exception ex)
