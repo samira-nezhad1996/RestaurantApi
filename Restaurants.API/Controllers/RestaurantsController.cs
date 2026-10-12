@@ -19,9 +19,10 @@ public class RestaurantsController(IMediator mediator) : ControllerBase
 {
     [HttpGet]
     [AllowAnonymous]
-    public async Task<ActionResult<IEnumerable<RestaurantDto>>> GetAll()
+    //[Authorize( Policy = PolicyNames.CreatedAtLeast2Restaurants)]
+    public async Task<ActionResult<IEnumerable<RestaurantDto>>> GetAll([FromQuery] GetAllRestaurantQuery? query)
     {
-        var restaurants = await mediator.Send(new GetAllRestaurantQuery());
+        var restaurants = await mediator.Send(query);
         return Ok(restaurants);
     }
 
