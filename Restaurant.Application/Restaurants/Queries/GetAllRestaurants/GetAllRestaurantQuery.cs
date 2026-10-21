@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Restaurants.Application.Common;
 using Restaurants.Application.Restaurants.DTOs;
+using Restaurants.Domain.Constants;
 
 namespace Restaurants.Application.Restaurants.Queries.GetAllRestaurants
 {
