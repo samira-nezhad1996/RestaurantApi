@@ -1,7 +1,6 @@
 ﻿using FluentValidation.TestHelper;
 using Xunit;
 
-
 namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant.Tests
 {
     public class CreateRestaurantCommandValidatorTests
