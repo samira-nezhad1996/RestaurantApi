@@ -4,10 +4,10 @@ using Restaurants.Domain.Repository;
 
 namespace Restaurants.Infrastructure.Authorization.Requirements
 {
-    public class CreateMultipleRestaurantRequirementHandler(IRestaurantRepository restaurantRepository ,
+    internal class CreateMultipleRestaurantRequirementHandler(IRestaurantRepository restaurantRepository,
         IUserContext userContext) : AuthorizationHandler<CreateMultipleRestaurantRequirement>
     {
-        protected  override async Task HandleRequirementAsync(AuthorizationHandlerContext context, CreateMultipleRestaurantRequirement requirement)
+        protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context, CreateMultipleRestaurantRequirement requirement)
         {
             var currentUser = userContext.GetCurrentUser();
             var restaurants = await restaurantRepository.GetAllAsync();
@@ -15,7 +15,7 @@ namespace Restaurants.Infrastructure.Authorization.Requirements
             var userRestaurantsCreated = restaurants.Count(r => r.OwnerId == currentUser!.Id);
 
 
-            if(userRestaurantsCreated >= requirement.MinimumRestaurantsCreated)
+            if (userRestaurantsCreated >= requirement.MinimumRestaurantsCreated)
             {
                 context.Succeed(requirement);
             }
@@ -23,7 +23,7 @@ namespace Restaurants.Infrastructure.Authorization.Requirements
             {
                 context.Fail();
             }
-        
+
         }
     }
 }
