@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
-using Restaurants.Domain.Exceptions;
+﻿using Restaurants.Domain.Exceptions;
 namespace Restaurants.API.MiddleWares
 {
     public class ErrorHandlingMiddle(ILogger<ErrorHandlingMiddle> logger) : IMiddleware
