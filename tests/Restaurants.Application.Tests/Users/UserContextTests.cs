@@ -58,7 +58,7 @@ namespace Restaurants.Application.Users.Tests
         {
             // Arrange
 
-            var httpContextAccessorMock = new Mock<HttpContextAccessor>();
+            var httpContextAccessorMock = new Mock<IHttpContextAccessor>();
             httpContextAccessorMock.Setup(x => x.HttpContext).Returns((HttpContext)null);
 
             var userContext = new UserContext(httpContextAccessorMock.Object);
@@ -68,7 +68,7 @@ namespace Restaurants.Application.Users.Tests
 
             //assert
 
-            action.Should().Throw<InvalidOperationException>().WithMessage("User Context is not present");
+            action.Should().Throw<InvalidOperationException>().WithMessage("User Context is Not Present");
 
         }
     }

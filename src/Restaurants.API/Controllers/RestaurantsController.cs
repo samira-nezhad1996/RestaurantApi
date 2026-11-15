@@ -9,6 +9,7 @@ using Restaurants.Application.Restaurants.Queries.GetAllRestaurants;
 using Restaurants.Application.Restaurants.Queries.GetRestaurantById;
 using Restaurants.Domain.Constants;
 using Restaurants.Infrastructure.Authorization;
+using System.Security.Claims;
 
 namespace Restaurants.API.Controllers;
 
@@ -30,7 +31,7 @@ public class RestaurantsController(IMediator mediator) : ControllerBase
     [Authorize(Policy = PolicyNames.HasNationality)]
     public async Task<ActionResult<RestaurantDto>> GetById([FromRoute] int id)
     {
-        var userId = User.Claims.FirstOrDefault( c=> c.Type== "<id claim type>")!.Value;
+        var userId = User.Claims.FirstOrDefault( c=> c.Type== ClaimTypes.NameIdentifier)!.Value;
         var restaurant = await mediator.Send(new GetRestaurantByIdQuery(id));
 
         return Ok(restaurant);

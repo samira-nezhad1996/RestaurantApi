@@ -22,12 +22,12 @@ namespace Restaurants.Application.Restaurants.Commands.UpdateRestaurant
 
             if (restaurant is null)
                 throw new NotFoundException(nameof(Restaurant), request.Id.ToString());
-            mapper.Map(request, restaurant);
+         
 
             if (!restaurantAuthorizationService.Authorize(restaurant, ResourceOperation.Update))
                 throw new ForbidException();
 
-
+            mapper.Map(request, restaurant);
             //restaurant.Name = request.Name;
             //restaurant.Description = request.Description;
             //restaurant.HasDelivery = request.HasDelivery;

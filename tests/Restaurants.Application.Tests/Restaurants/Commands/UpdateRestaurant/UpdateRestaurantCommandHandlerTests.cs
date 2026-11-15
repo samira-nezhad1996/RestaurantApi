@@ -56,7 +56,7 @@ namespace Restaurants.Application.Restaurants.Commands.UpdateRestaurant.Tests
                 Name = " Test",
                 Description = "Test",
             };
-            _restaurantRepositoryMock.Setup(r => r.GetByIdAsync(restaurantId));
+            _restaurantRepositoryMock.Setup(r => r.GetByIdAsync(restaurantId)).ReturnsAsync(restaurant);
             _restaurantAuthorizationServiceMock.Setup(m => m.Authorize(restaurant, Domain.Constants.ResourceOperation.Update))
              .Returns(true);
 
@@ -113,7 +113,7 @@ namespace Restaurants.Application.Restaurants.Commands.UpdateRestaurant.Tests
             Func<Task> act = async () => await _handler.Handle(request, CancellationToken.None);
 
             //assert
-            await act.Should().ThrowAsync<NotFoundException>();
+            await act.Should().ThrowAsync<ForbidException>();
 
         }
     }

@@ -12,7 +12,7 @@ namespace Restaurants.API.MiddleWares
 
             catch(NotFoundException notFound)
             {
-                context.Response.StatusCode = 400;
+                context.Response.StatusCode = 404;
                 await context.Response.WriteAsync(notFound.Message);
 
                 logger.LogWarning(notFound.Message);

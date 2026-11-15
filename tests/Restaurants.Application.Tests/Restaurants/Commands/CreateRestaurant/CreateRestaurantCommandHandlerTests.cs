@@ -5,13 +5,14 @@ using Moq;
 using Restaurants.Application.Users;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Repository;
+using Xunit;
 
 namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant.Tests
 {
-    [TestClass()]
+  
     public class CreateRestaurantCommandHandlerTests
     {
-        [TestMethod()]
+        [Fact()]
         public async Task Handle_ForValidCommand_ReturnsCreatedRestaurantId()
         {
             //arrange

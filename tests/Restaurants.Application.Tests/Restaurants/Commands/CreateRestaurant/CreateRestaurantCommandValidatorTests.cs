@@ -29,29 +29,28 @@ namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant.Tests
 
 
 
-        [Fact()]
+        [Fact]
         public void Validator_ForInvalidCommand_ShouldHaveValidationErrors()
         {
-            // arrange
-
+            // Arrange
             var command = new CreateRestaurantCommand()
             {
-                Name = "Sam",
+                Name = "Sa",
                 Category = "Ita",
                 ContactEmail = "yahoo.com",
                 PostalCode = "12345",
             };
+
             var validator = new CreateRestaurantCommandValidator();
 
-            //act
+            // Act
             var result = validator.TestValidate(command);
 
-            //assert
+            // Assert
             result.ShouldHaveValidationErrorFor(c => c.Name);
             result.ShouldHaveValidationErrorFor(c => c.Category);
             result.ShouldHaveValidationErrorFor(c => c.ContactEmail);
             result.ShouldHaveValidationErrorFor(c => c.PostalCode);
-
         }
 
 
@@ -77,7 +76,7 @@ namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant.Tests
 
         [Theory()]
         [InlineData("10220")]
-        [InlineData("10-220")]
+        [InlineData("10-22")]
         [InlineData("10 220")]
         [InlineData("10-22 0")]
         public void Validator_ForInvalidPostalCode_ShouldHaveValidationErrorsForPostalCodeProperty(string postalCode)
@@ -90,7 +89,7 @@ namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant.Tests
             var result = validator.TestValidate(command);
 
             //assert
-            result.ShouldNotHaveValidationErrorFor(c => c.PostalCode);
+            result.ShouldHaveValidationErrorFor(c => c.PostalCode);
 
         }
     }

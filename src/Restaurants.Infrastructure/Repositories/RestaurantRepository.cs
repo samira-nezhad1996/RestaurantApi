@@ -1,5 +1,4 @@
-﻿using Azure.Core;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Restaurants.Domain.Constants;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Repository;
@@ -37,15 +36,18 @@ namespace Restaurants.Infrastructure.Repositories
         {
             var searchPhraseLower = searchPhrase?.ToLower();
 
-            var baseQuery = dbContext
-                   .Restaurants
+            var baseQuery = dbContext.Restaurants
                 .Where(r => searchPhraseLower == null ||
                 (r.Name.ToLower().Contains(searchPhraseLower)
-              || r.Description.ToLower().Contains(searchPhraseLower)))
-                                .Skip(pageSize * (pageNumber - 1));
-
-
+              || r.Description.ToLower().Contains(searchPhraseLower)));
             var totalCount = await baseQuery.CountAsync();
+
+            var restaurants = await baseQuery
+                .Skip(pageSize * (pageNumber - 1))
+                .Take(pageSize)
+                .ToListAsync();
+
+
 
             if (sortBy != null)
             {
@@ -59,14 +61,11 @@ namespace Restaurants.Infrastructure.Repositories
                 baseQuery = sortDirection == SortDirection.Ascending
                     ? baseQuery.OrderBy(selectedColumn)
                     : baseQuery.OrderByDescending(selectedColumn);
-                    baseQuery.OrderBy(selectedColumn);
+         
             }
 
 
 
-            var restaurants = await baseQuery
-                .Take(pageSize)
-                .ToListAsync();
             return (restaurants, totalCount);
         }
 

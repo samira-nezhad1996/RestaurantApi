@@ -1,11 +1,9 @@
 ﻿using FluentAssertions;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Moq;
 using Restaurants.Application.Users;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Repository;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace Restaurants.Infrastructure.Authorization.Requirements.Tests
@@ -55,7 +53,7 @@ namespace Restaurants.Infrastructure.Authorization.Requirements.Tests
             context.HasSucceeded.Should().BeTrue();
         }
         [Fact()]
-        public async Task HandleRequirementAsync_UserHasCreatedMultipleRestaurants_ShouldFail()
+        public async Task HandleRequirementAsync_UserHasNotCreatedEnoughRestaurants_ShouldFail()
         {
 
             // arrange
