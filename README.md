@@ -13,7 +13,6 @@ RestaurantApi is a practice project developed while following a programming cour
 - `Restaurants.sln` — Solution file
 
 ## Technologies
-
 - C#
 - ASP.NET Core Web API
 - .NET
