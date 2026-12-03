@@ -16,7 +16,6 @@ RestaurantApi is a practice project developed while following a programming cour
 - C#
 - ASP.NET Core Web API
 - .NET
-- [Add the database and other technologies actually used in this project]
 
 ## Learning Goals
 
